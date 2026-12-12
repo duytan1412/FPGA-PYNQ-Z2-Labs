@@ -61,10 +61,10 @@ module vending_machine(
         
         case (state)
             IDLE: begin
-                if (coin != 2'b00)
-                    next_state = ACCUMULATE;
-                else if (cancel)
+                if (cancel)
                     next_state = CHANGE;
+                else if (coin != 2'b00)
+                    next_state = ACCUMULATE;
             end
             
             ACCUMULATE: begin
@@ -119,7 +119,7 @@ module vending_machine(
                     error <= 1'b0;
                     
                     // Add coins
-                    if (coin != 2'b00) begin
+                    if (coin != 2'b00 && !cancel) begin
                         case (coin)
                             COIN_5:  if (balance + 8'd5 <= MAX_BALANCE) balance <= balance + 8'd5;
                             COIN_10: if (balance + 8'd10 <= MAX_BALANCE) balance <= balance + 8'd10;
@@ -130,7 +130,7 @@ module vending_machine(
                 
                 ACCUMULATE: begin
                     // Add more coins
-                    if (coin != 2'b00) begin
+                    if (coin != 2'b00 && !cancel) begin
                         case (coin)
                             COIN_5:  if (balance + 8'd5 <= MAX_BALANCE) balance <= balance + 8'd5;
                             COIN_10: if (balance + 8'd10 <= MAX_BALANCE) balance <= balance + 8'd10;
@@ -139,7 +139,7 @@ module vending_machine(
                     end
                     
                     // Store selected item and price
-                    if (item_sel != 2'b00) begin
+                    if (item_sel != 2'b00 && !cancel) begin
                         selected_item <= item_sel;
                         case (item_sel)
                             ITEM_A: item_price <= PRICE_A;

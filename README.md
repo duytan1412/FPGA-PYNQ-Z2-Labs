@@ -1,231 +1,108 @@
-# FPGA-PYNQ-Z2-Labs
-This repository contains FPGA design projects for the Xilinx PYNQ-Z2 board. It focuses on RTL development, timing closure (STA) with Vivado, and automation scripting.
+# FPGA Labs on PYNQ-Z2 (Verilog)
 
-![Vivado](https://img.shields.io/badge/Vivado-2020.2-green)
-![Board](https://img.shields.io/badge/Board-PYNQ--Z2-blue)
-![Verilog](https://img.shields.io/badge/HDL-Verilog-orange)
+Four small Verilog designs targeting the PYNQ-Z2 board (Xilinx Zynq-7000, `xc7z020clg400-1`, 125 MHz clock). Labs 01, 02 and 04 include pin constraints; labs 01, 03 and 04 include testbenches that run on open-source Icarus Verilog. The main design is a vending-machine FSM with a self-checking regression and a fault-injection run.
 
----
+Target audience: reviewers of a junior digital design / Design Verification profile.
 
-## Recruiter Quick View
+## Labs
 
-| Evidence | Link |
-|---|---|
-| Vending FSM RTL | [`04_Vending_Machine/vending_machine.v`](./04_Vending_Machine/vending_machine.v) |
-| Self-checking testbench | [`04_Vending_Machine/tb_vending_machine.v`](./04_Vending_Machine/tb_vending_machine.v) |
-| Waveform evidence | [`04_Vending_Machine/docs/waveform_vending_fixed.png`](./04_Vending_Machine/docs/waveform_vending_fixed.png) |
-| Timing report screenshot | [`docs/timing_report.png`](./docs/timing_report.png) |
-| Timing automation Tcl | [`tools/report_timing.tcl`](./tools/report_timing.tcl) |
-| Simulation runner | [`scripts/run_sim.ps1`](./scripts/run_sim.ps1) |
-| Simulation vs timing note | [`docs/simulation_vs_timing.md`](./docs/simulation_vs_timing.md) |
-| CDC mini-lab plan | [`docs/cdc_mini_lab_plan.md`](./docs/cdc_mini_lab_plan.md) |
-| Evidence policy | [`docs/evidence_policy.md`](./docs/evidence_policy.md) |
-| CI workflow | [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) |
+| # | Lab | What it shows | Simulation |
+|---|---|---|---|
+| 01 | [LED Blink](01_LED_Blink) | Clock divider, shift-register LED pattern | Testbench prints the LED pattern |
+| 02 | [7-Segment Counter](02_7Segment_Counter) | 10 Hz tick, BCD counter, 4-digit display multiplexing | No testbench (lint only) |
+| 03 | [Button Up/Down Counter](03_Button_UpDown_Counter) | Two button-debounce implementations, 4-bit counter (no pin constraints yet) | Two testbenches, not self-checking |
+| 04 | [Vending Machine](04_Vending_Machine) | 6-state FSM, balance and change arithmetic, cancel/refund | Self-checking, with fault injection |
 
-> The `verification/` directory is reserved for future shared test assets. Current executable verification evidence lives in each lab folder and the CI workflow.
----
-
-## Design Highlights (Verification Evidence)
-
-> [!IMPORTANT]
-> **Timing Closure Reached**:
-> - **WNS (Worst Negative Slack)**: **+3.889 ns** (Estimated FMAX ~150MHz+)
-> - **Evidence**: [View Timing Report Screenshot](./docs/timing_report.png) | [Tcl Automation Script](./tools/report_timing.tcl)
-
-## System Architecture
-
-This project focuses on the hardware implementation of finite-state machine (FSM) controllers on the PYNQ-Z2 board:
-- **Core Controller**: 6-state Moore Machine handling vending machine state transitions.
-- **Timing Optimization**: Utilized Vivado STA (Static Timing Analysis) to optimize critical paths and ensure closure.
-- **Automation Pipeline**: Tcl-based flow for automated Utilization and Timing report generation.
-
----
-
-## Vending Machine FSM
-A 6-state Moore machine controller with a self-checking testbench.
+## Vending machine
 
 ![Vending machine FSM](docs/vending_machine_fsm.png)
 
-Editable source: [`docs/vending_machine_fsm.drawio`](docs/vending_machine_fsm.drawio).
+[`04_Vending_Machine/vending_machine.v`](04_Vending_Machine/vending_machine.v) accepts coins of 5, 10 and 20 units and sells three items priced 15, 25 and 30.
 
-### Key Engineering Highlights
-*   Static Timing Analysis (STA): Achieved a positive slack of +3.889 ns through path optimization in Vivado.
-*   Timing Debugging: Detailed walkthrough on fixing setup/hold violations in [HOW_I_DEBUG_TIMING.md](./HOW_I_DEBUG_TIMING.md).
-*   Self-Checking Testbench: Automated verification with status reporting for 8 distinct scenarios.
+| Rule | Behaviour |
+|---|---|
+| Overflow | A coin that would push the balance above 99 is rejected, not clipped |
+| Insufficient balance | Error flag is raised and the balance is kept |
+| Cancel | Refunds the balance. While waiting for coins it has priority over a coin or selection in the same cycle; once an item is being selected or dispensed, cancel is ignored |
+| Empty selection | Ignored |
+| Reset | Clears state and balance |
 
-[Go to project files](./04_Vending_Machine)
+## Quick start
 
----
-
-See [PORTFOLIO.md](./PORTFOLIO.md) for the scholarship-focused evidence map and IC-design relevance summary.
-
-## Projects List
-
-| # | Project | Notes |
-|---|---------|-------|
-| 01 | [LED Blink](./01_LED_Blink) | Clock dividers |
-| 02 | [7-Segment Counter](./02_7Segment_Counter) | Multiplexing FSM |
-| 03 | [Button Up/Down](./03_Button_UpDown_Counter) | Debouncing |
-| 04 | [Vending Machine](./04_Vending_Machine) | Moore FSM & ALU |
-
----
-
-## Automation Scripts
-
-This repository includes custom scripts to automate the Timing Closure and Reporting flow, commonly used in EDA/FPGA Applications Engineering.
-
-### 1. Tcl Script: Report Timing & Utilization
-Located in `tools/report_timing.tcl`. Run this in Vivado Tcl Console or Batch mode to generate standard reports.
-
-```tcl
-vivado -mode batch -source tools/report_timing.tcl -tclargs MyProject impl_1
-```
-
-### 2. Python Script: Parse Timing Report
-Located in `tools/collect_timing.py`. Identifying WNS/TNS metrics from generated text reports.
-> *Note: This Python parser approach is highly scalable for automating UVM regression log analysis.*
+Requirements: Python 3 and [Icarus Verilog](https://github.com/steveicarus/iverilog) (`iverilog`, `vvp`) on `PATH`.
 
 ```bash
-python tools/collect_timing.py reports/timing_summary.rpt
+python scripts/run_portable.py --output out
 ```
 
-**Output Example:**
+If Icarus is not on `PATH`, pass `--iverilog <path>` and `--vvp <path>`. The runner writes only to the chosen output directory (`out/` is git-ignored) and exits non-zero on any compile error, simulation error, timeout or missing pass marker.
+
+The other testbenches run from PowerShell:
+
+```powershell
+scripts\run_sim.ps1 -Lab all      # or: led, button, vending
+```
+
+## What the regression checks
+
+[`04_Vending_Machine/tb_vending_contract.sv`](04_Vending_Machine/tb_vending_contract.sv) checks the balance, dispense and change outputs across nine directed scenarios: a purchase of each of the three items (exactly one dispense, correct change), insufficient balance followed by refund, overflow rejection, empty selection, reset, and cancel arriving together with a coin, with and without existing balance.
+
+The runner then reuses the same build with `+FAULT`, which corrupts the balance value seen by the checker (the DUT is unchanged). That run must stop at the `coin balance` checker.
+
+## Results
+
+Run on 2026-12-12, Icarus Verilog 13.0 (Windows build). Logs: [`sim_results/portable_regression.txt`](sim_results/portable_regression.txt) (contract regression, with tool versions and source hashes) and [`sim_results/lab_testbenches.txt`](sim_results/lab_testbenches.txt) (the other testbenches and the lab 02 compile).
+
+| Test | Result |
+|---|---|
+| Vending contract regression | 9 scenarios, 133 checks passed |
+| Fault-injection run | Detected (1 of 1) |
+| Vending directed testbench ([`tb_vending_machine.v`](04_Vending_Machine/tb_vending_machine.v)) | 8 of 8 tests passed |
+| LED blink testbench | Runs to completion, LED pattern `0001 → 0010 → 0100 → 1000` repeats |
+| Button testbenches (2) | Run to completion; no pass/fail check and no waveform dump (open them in a simulator with a waveform viewer) |
+| Lab 02 RTL | Compiles cleanly with `iverilog -g2012` |
+
+### A bug this regression found
+
+With a balance of 5, a cancel and a 20-unit coin in the same cycle refunded 25: the next-state logic gave cancel priority, but the output logic still added the coin. The fix makes cancel gate coin and selection handling. Details: [`docs/vending_contract.md`](docs/vending_contract.md).
+
+## Timing analysis
+
+The repository includes the Vivado flow used to check timing, but **no timing result for the current RTL**:
+
+- [`tools/report_timing.tcl`](tools/report_timing.tcl) generates timing and utilization reports from an implemented Vivado run. No Vivado project is included: create one from the lab sources and run implementation. Then, from the directory that holds the `.xpr` file, pass the project name without `.xpr` (example for a project named `vending`); reports go to `reports/`:
+  `vivado -mode batch -source path/to/FPGA-PYNQ-Z2-Labs/tools/report_timing.tcl -tclargs vending impl_1`
+- [`tools/collect_timing.py`](tools/collect_timing.py) extracts WNS/TNS from a timing summary report:
+  `python path/to/FPGA-PYNQ-Z2-Labs/tools/collect_timing.py reports/timing_summary.rpt`
+- [`docs/timing_report.png`](docs/timing_report.png) is a Vivado timing summary screenshot from February 2026, taken on an earlier revision of the vending machine. The RTL has changed since, so it is kept as an example of the flow only.
+- [`docs/timing_report_example.txt`](docs/timing_report_example.txt) is a hand-made sample input for the parser, not a tool-generated report.
+
+Notes: [how I debug timing violations](HOW_I_DEBUG_TIMING.md), [simulation pass vs timing pass](docs/simulation_vs_timing.md).
+
+## Repository layout
+
 ```text
-----------------------------------------
-Timing Report Summary: reports/timing_summary.rpt
-----------------------------------------
-WNS (Worst Negative Slack): 3.889 ns
-Status: PASS
-TNS (Total Negative Slack): 0.0 ns
-----------------------------------------
+01_LED_Blink/              RTL, testbench, XDC
+02_7Segment_Counter/       RTL, XDC
+03_Button_UpDown_Counter/  RTL, two testbenches
+04_Vending_Machine/        RTL, two testbenches, XDC, waveform
+scripts/run_portable.py    One-command vending regression with fault injection
+scripts/run_sim.ps1        Runs the lab testbenches with Icarus
+scripts/check_claims.py    Blocks unsupported wording in the docs
+tools/                     Vivado Tcl report script, timing report parser
+sim_results/               Logs of the latest simulation runs
+docs/                      FSM diagram, design notes, walkthrough video
 ```
 
----
+A recorded simulation walkthrough is in [`docs/FPGA_Simulation_walkthrough.mp4`](docs/FPGA_Simulation_walkthrough.mp4).
 
-## TB Results
+## Limitations
 
-```
-========== VENDING MACHINE TESTBENCH ==========
+- Simulation only for the current revision: synthesis, timing analysis and board bring-up have not been re-run.
+- The vending inputs are modelled as synchronous one-cycle pulses; there is no coin-acceptor handshake, button debounce or input synchronizer on that design.
+- Labs 01 and 03 have testbenches without pass/fail checks; lab 02 has none.
+- CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs only the vending directed testbench.
 
-[PASS] Test 1: Insufficient funds for Item A
-[PASS] Test 2: Buy Item A with change
-[PASS] Test 3: Buy Item C exact change
-[PASS] Test 4: Cancel with zero balance
-[PASS] Test 5: Cancel and get refund
-[PASS] Test 6: Overflow protection (bal<=99)
-[PASS] Test 7: No coin, select item -> error
-[PASS] Test 8: Reset clears balance
+## Author and license
 
-========== TEST SUMMARY ==========
-Total Tests: 8
-Passed: 8
-Failed: 0
---- ALL TESTS PASSED! ---
-```
-
----
-
-## Hardware Used
-
-- **Board**: PYNQ-Z2 (Xilinx Zynq-7000, xc7z020clg400-1)
-- **Clock**: 125 MHz
-- **Tools**: Vivado 2020.2+
-
----
-
-## Timing Summary
-
-![Timing Report](./docs/timing_report.png)
-
-| Metric | Value | Status |
-|--------|-------|--------|
-| WNS (Setup) | +3.889 ns | PASSED |
-| WHS (Hold) | +0.152 ns | PASSED |
-| WPWS (Pulse Width) | +3.500 ns | PASSED |
-| Failing Endpoints | 0 | PASSED |
-
-> **"All user specified timing constraints are met."**
-
-📂 [View Constraint File →](./04_Vending_Machine/constraints_vending_machine.xdc)
-
----
-
-## Repo Structure
-
-```
-FPGA-PYNQ-Z2-Labs/
-├── tools/                  # [NEW] Automation Scripts
-│   ├── report_timing.tcl   # Vivado Tcl script
-│   └── collect_timing.py   # Python parser
-│
-├── 01_LED_Blink/
-│   ├── clk_divider.v      # Clock divider module
-│   ├── led_blink.v        # Top module (shift register pattern)
-│   ├── tb_led_blink.v     # Testbench
-│   └── constraints.xdc    # PYNQ-Z2 pin mapping
-│
-├── 02_7Segment_Counter/
-│   ├── top.v              # Top module
-│   ├── digits.v           # BCD counter (0-9999)
-│   ├── seg7_control.v     # 4-digit multiplexer FSM
-│   └── tenHz_gen.v        # Clock generator
-│
-├── 03_Button_UpDown_Counter/
-│   ├── top.v              # Top module
-│   ├── btn_debounce.v     # Button debounce logic
-│   ├── counter_4bit.v     # 4-bit up/down counter
-│   └── seg7_led.v         # Hex to 7-segment decoder
-│
-├── 04_Vending_Machine/     [HIGHLIGHTED]
-│   ├── vending_machine.v  # 6-state Moore FSM
-│   ├── tb_vending_machine.v # Self-checking testbench
-│   └── README.md          # State diagram & test scenarios
-│
-└── docs/
-    ├── fsm_diagram.svg     # State diagram for Vending Machine
-    └── timing_report.png   # Vivado timing analysis result
-```
-
----
-
-## Setup & Running
-
-### Simulation (Vivado)
-```
-1. Create RTL Project in Vivado
-2. Add vending_machine.v + tb_vending_machine.v
-3. Run Behavioral Simulation
-4. Check Console for PASS/FAIL results
-```
-
-### Simulation Demo
-[**Watch the Walkthrough Video →**](docs/FPGA_Simulation_walkthrough.mp4)
-
-*Tested in Vivado simulator. The video demonstrates state transitions and automated PASS/FAIL logging.*
-
----
-
-### Run Timing Automation
-```bash
-# Generate report via Vivado
-vivado -mode batch -source tools/report_timing.tcl -tclargs MyProject impl_1
-
-# Parse results
-python tools/collect_timing.py reports/timing_summary.rpt
-```
-
----
-
-## Author
-
-**Bì Duy Tân** (Junior Verification Engineer)
-FPT Jetking Academy - Chip Design Technology
-📧 duytan2903@gmail.com
-🔗 [LinkedIn](https://linkedin.com/in/bi-duy-tan) | [GitHub](https://github.com/duytan1412)
-
----
-
-## License
-
-MIT License - see [LICENSE](./LICENSE).
-
+Bi Duy Tan — [github.com/duytan1412](https://github.com/duytan1412). Released under the [MIT License](LICENSE).

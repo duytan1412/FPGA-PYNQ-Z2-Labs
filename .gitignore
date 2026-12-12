@@ -29,3 +29,9 @@ OPENCODE.md
 .vscode/
 *.swp
 *~
+
+# Local simulation output and Python cache
+out/
+*.vvp
+*.vcd
+__pycache__/

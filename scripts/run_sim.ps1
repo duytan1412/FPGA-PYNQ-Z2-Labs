@@ -21,7 +21,8 @@ function Run-Iverilog($name, [string[]]$sources) {
     $out = Join-Path $outDir "$name.vvp"
     $log = Join-Path $outDir "$name.log"
     & iverilog -g2012 -o $out @sources
-    & vvp $out | Tee-Object -FilePath $log
+    if ($LASTEXITCODE -ne 0) { throw "iverilog failed for $name" }
+    & vvp -n $out | Tee-Object -FilePath $log   # -n: exit instead of opening the interactive prompt on $stop
 }
 
 if ($Lab -in @('led','all')) {

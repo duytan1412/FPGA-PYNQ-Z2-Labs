@@ -155,10 +155,13 @@ module tb_vending_machine;
         coin = 2'b11; #10;  // 80
         coin = 2'b11; #10;  // Would be 100, but capped at 99
         coin = 2'b00; #10;
-        if (balance <= 99)
+        if (balance <= 99) begin
             $display("[PASS] Test %0d: Overflow protection (bal=%0d <= 99)", test_num, balance);
-        else
+            pass_count = pass_count + 1;
+        end else begin
             $display("[FAIL] Test %0d: Overflow detected (bal=%0d > 99)", test_num, balance);
+            fail_count = fail_count + 1;
+        end
         test_num = test_num + 1;
         #20;
 

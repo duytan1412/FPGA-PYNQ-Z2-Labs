@@ -1,0 +1,30 @@
+Portable RTL regression log - FPGA-PYNQ-Z2-Labs
+Date: 2026-12-12
+Command: python scripts/run_portable.py --output out
+Simulator: Icarus Verilog version 13.0 (stable) (v13_0)
+Runtime: Icarus Verilog runtime version 13.0 (stable) (v13_0)
+Host: Windows 11 (local run, not CI)
+Status: PASS
+
+Source SHA-256:
+  04_Vending_Machine/vending_machine.v  732152a4fcd62c33e9bb9101fafe7459e790edaae0b62f000ff2eb08e07cef9c
+  04_Vending_Machine/tb_vending_contract.sv  004aa29e68797dd7161680e6560905bf0d6d595d0a1bc3e170a23570a6da352b
+  scripts/run_portable.py  50dc711f65e82956d9a55e0041c233bca9e2e4d76c7199cc543a7b9a79defee0
+
+Runner output:
+  VENDING_DEMO three_products conservation cancellation overflow reset
+  BLOCK_PASS scenarios=9 checks=133
+  04_Vending_Machine/tb_vending_contract.sv:110: $finish called at 1226000 (1ps)
+  MUTATION_DETECTED exit=1 checker=coin balance
+  Evidence: out/result.json
+
+Per-step logs (exit code, file, content):
+--- compile.txt exit=0
+  (no output)
+--- run.txt exit=0
+  VENDING_DEMO three_products conservation cancellation overflow reset
+  BLOCK_PASS scenarios=9 checks=133
+  04_Vending_Machine/tb_vending_contract.sv:110: $finish called at 1226000 (1ps)
+--- mutation.txt exit=1 kind=checker-negative-control
+  FATAL: 04_Vending_Machine/tb_vending_contract.sv:16: CHECK_FAILED coin balance
+         Time: 141000  Scope: tb_vending_contract.require

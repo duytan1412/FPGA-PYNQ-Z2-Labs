@@ -1,0 +1,64 @@
+Lab testbench log - FPGA-PYNQ-Z2-Labs
+Date: 2026-12-12
+Simulator: Icarus Verilog version 13.0 (stable) (v13_0)
+Runtime: Icarus Verilog runtime version 13.0 (stable) (v13_0)
+Host: Windows 11 (local run, not CI)
+
+=== led_blink: iverilog -g2012 01_LED_Blink/clk_divider.v 01_LED_Blink/led_blink.v 01_LED_Blink/tb_led_blink.v
+compile exit=0
+run exit=0
+  Time=0 reset=1 led=0001
+  Time=20000 reset=0 led=0001
+  Time=52000 reset=0 led=0010
+  Time=132000 reset=0 led=0100
+  Time=212000 reset=0 led=1000
+  Time=292000 reset=0 led=0001
+  Time=372000 reset=0 led=0010
+  Time=452000 reset=0 led=0100
+  01_LED_Blink/tb_led_blink.v:27: $finish called at 520000 (1ps)
+
+=== button_way1: iverilog -g2012 03_Button_UpDown_Counter/btn_debounce.v 03_Button_UpDown_Counter/counter_4bit.v 03_Button_UpDown_Counter/tb_way1.v
+compile exit=0
+run exit=0
+  03_Button_UpDown_Counter/tb_way1.v:58: $stop called at 640000 (1ps)
+
+=== button_way2: iverilog -g2012 03_Button_UpDown_Counter/debounce.v 03_Button_UpDown_Counter/counter_4bit.v 03_Button_UpDown_Counter/tb_way2.v
+compile exit=0
+run exit=0
+  03_Button_UpDown_Counter/tb_way2.v:73: $stop called at 640000 (1ps)
+
+=== vending_machine: iverilog -g2012 04_Vending_Machine/vending_machine.v 04_Vending_Machine/tb_vending_machine.v
+compile exit=0
+run exit=0
+  
+  --- Vending machine TB ---
+  
+  Test 1: Insuff fund for Item A
+  [PASS] Test 1:              Keep balance on err
+  --- Test 2: Insert 20, Buy Item A (15), Get Change 5 ---
+  [PASS] Test 2:           Buy Item A with change
+  --- Test 3: Insert 10+10+10=30, Buy Item C (30), Exact ---
+  [PASS] Test 3:          Buy Item C exact change
+  --- Test 4: Cancel with Zero Balance ---
+  [PASS] Test 4:         Cancel with zero balance
+  --- Test 5: Insert 5+10=15, Cancel, Get Refund ---
+  [PASS] Test 5:            Cancel and get refund
+  --- Test 6: Rapid Coin Insertion (Overflow Protection) ---
+  [PASS] Test 6: Overflow protection (bal=80 <= 99)
+  --- Test 7: Select Item Without Inserting Coin ---
+  [PASS] Test 7: t item B -> Ignore (remain IDLE)
+  --- Test 8: Reset Mid-Transaction ---
+  [PASS] Test 8:             Reset clears balance
+  
+  --- Summary ---
+  Total: 8
+  Pass: 8
+  Fail: 0
+  ---------------
+  
+  --- ALL TESTS PASSED! ---
+  
+  04_Vending_Machine/tb_vending_machine.v:202: $finish called at 777000 (1ps)
+
+=== lab02 RTL lint: iverilog -g2012 -tnull 02_7Segment_Counter/*.v
+lint exit=0
