@@ -2,7 +2,7 @@
 
 PYNQ-Z2 button-controlled counter lab with debouncing and 7-segment display output.
 
-## Recruiter Quick View
+## Files
 
 | Item | Link |
 |---|---|
@@ -12,7 +12,7 @@ PYNQ-Z2 button-controlled counter lab with debouncing and 7-segment display outp
 | Display driver | [`seg7_led.v`](./seg7_led.v) |
 | Testbenches | [`tb_way1.v`](./tb_way1.v), [`tb_way2.v`](./tb_way2.v) |
 
-## What This Demonstrates
+## What it covers
 
 - Button synchronization/debounce design.
 - Counter control logic.
@@ -21,5 +21,5 @@ PYNQ-Z2 button-controlled counter lab with debouncing and 7-segment display outp
 ## Run
 
 ```powershell
-..\scripts\run_sim.ps1 -Lab button
+scripts\run_sim.ps1 -Lab button
 ```

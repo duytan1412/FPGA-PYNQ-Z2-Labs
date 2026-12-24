@@ -100,11 +100,3 @@ python scripts/run_portable.py --output out
 ```
 
 Output of the directed testbench (Icarus Verilog 13.0, 2026-12-12) is shown above.
-
----
-
-## 👤 Author
-
-**Bì Duy Tân** - FPT Jetking Academy  
-Chip Design Technology - Semester 2 (2025-2027)
-

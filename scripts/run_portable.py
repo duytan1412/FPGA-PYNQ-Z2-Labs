@@ -48,8 +48,7 @@ def main():
     environment["PATH"] = str(Path(compiler).parent) + os.pathsep + environment.get("PATH", "")
     report = {"kind": "tb_vending_contract-portable-rtl", "generatedAt": datetime.now(timezone.utc).isoformat(),
               "sourceSha256": fingerprints(), "status": "FAIL", "steps": [],
-              "limits": ["Not a UVM/coverage/SVA execution", "Not synthesis, STA or physical board evidence",
-                         "AI reference execution, not owner assessment"]}
+              "limits": ["Not a UVM/coverage/SVA execution", "Not synthesis, STA or physical board evidence"]}
     try:
         for name, executable in (("compiler", compiler), ("runtime", runtime)):
             step, text = execute([executable, "-V"], output / f"{name}-version.txt", environment)

@@ -2,51 +2,29 @@ name: Verilog CI
 
 on:
   push:
-    branches: [ master ]
+    branches: [master]
   pull_request:
-    branches: [ master ]
 
 jobs:
-  behavioral-simulation:
+  simulation:
     runs-on: ubuntu-latest
-    name: Run Verilog Testbenches (iverilog)
-
     steps:
-    - uses: actions/checkout@v4
-
-    - name: Install Icarus Verilog
-      run: sudo apt-get install -y iverilog
-
-    - name: Compile Vending Machine RTL + Testbench
-      run: |
-        iverilog -o sim_vending \
-          04_Vending_Machine/vending_machine.v \
-          04_Vending_Machine/tb_vending_machine.v
-
-    - name: Run Behavioral Simulation
-      run: |
-        echo "========================================"
-        echo "  Running Vending Machine Testbench"
-        echo "========================================"
-        vvp sim_vending | tee sim_output.log
-        echo ""
-        echo "========================================"
-
-        # Check for PASS/FAIL
-        if grep -q "ALL TESTS PASSED" sim_output.log; then
-          echo "✅ SIMULATION PASSED"
-          exit 0
-        elif grep -q "FAIL" sim_output.log; then
-          echo "❌ SIMULATION FAILED"
-          exit 1
-        else
-          echo "❌ No explicit PASS/FAIL marker found"
-          exit 1
-        fi
-
-    - name: Upload Simulation Log
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: simulation-log
-        path: sim_output.log
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Vending machine, 9 scenarios and an injected fault
+        run: python3 scripts/run_portable.py --output out
+      - name: Vending machine, directed tests
+        run: |
+          iverilog -g2012 -o out/directed.vvp 04_Vending_Machine/vending_machine.v 04_Vending_Machine/tb_vending_machine.v
+          vvp -n out/directed.vvp | tee out/directed.log
+          grep -q "ALL TESTS PASSED" out/directed.log
+      - name: Compile the other labs
+        run: |
+          iverilog -g2012 -o out/lab01.vvp 01_LED_Blink/*.v
+          iverilog -g2012 -s top -o out/lab02.vvp 02_7Segment_Counter/*.v
+          iverilog -g2012 -s top -o out/lab03.vvp 03_Button_UpDown_Counter/top.v 03_Button_UpDown_Counter/btn_debounce.v 03_Button_UpDown_Counter/counter_4bit.v 03_Button_UpDown_Counter/seg7_led.v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simulation-logs
+          path: out/*.*
