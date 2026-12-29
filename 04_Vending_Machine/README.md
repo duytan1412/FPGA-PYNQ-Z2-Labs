@@ -1,102 +1,26 @@
-# Vending Machine Controller (FSM)
+# 04 Vending machine
 
-A Moore FSM design for a vending machine. Includes a self-checking testbench to verify all state transitions.
+A six-state FSM that takes coins of 5, 10 and 20, sells items at 15, 25 and 30, returns change and refunds on cancel. The full rules are in [`docs/vending_contract.md`](../docs/vending_contract.md).
 
-## Overview
-Handled inputs for coins (5, 10, 20) and item selection (A, B, C). Includes balance tracking and change calculation. 
+![State diagram](../docs/vending_fsm.svg)
 
-Two testbenches: eight directed tests (`tb_vending_machine.v`) and a nine-scenario contract regression with fault injection (`tb_vending_contract.sv`). Results and the one-command runner are described in the [top-level README](../README.md).
+| File | |
+|---|---|
+| [`vending_machine.v`](vending_machine.v) | The FSM, with registered outputs |
+| [`vending_top.v`](vending_top.v) | Board level: buttons, switches, LEDs, display |
+| [`tb_vending_machine.sv`](tb_vending_machine.sv) | Ten scenarios, 167 checks |
+| [`tb_vending_top.sv`](tb_vending_top.sv) | A purchase, an error and a refund through bouncing buttons and the display, 7 checks |
+| [`constraints.xdc`](constraints.xdc) | Pins, 8 ns clock, timing exceptions |
 
----
+## On the board
 
-## Features
-- FSM: Moore Machine (6 states)
-- Coins: 5, 10, 20
-- Items: A(15), B(25), C(30)
-- Safeguards: Max balance 99, verified with 8 directed/self-checking scenarios
-
----
-
-## Simulation
-
-### Waveform (Vivado behavioral simulation, earlier RTL revision)
-
-![Vending Machine Waveform](./docs/waveform_vending_fixed.png)
-
-*Complete testbench execution showing:*
-- **coin[1:0]**: Coin insertion (5/10/20 units)
-- **item_sel[1:0]**: Item selection (A/B/C)
-- **balance[7:0]**: Real-time balance tracking
-- **dispense[1:0]**: Item dispense output
-- **change[7:0]**: Change calculation
-- **state[2:0]**: FSM state transitions
-
-```
---- Vending machine TB ---
-
-Test 1: Insuff fund for Item A
-[PASS] Test 1:              Keep balance on err
---- Test 2: Insert 20, Buy Item A (15), Get Change 5 ---
-[PASS] Test 2:           Buy Item A with change
---- Test 3: Insert 10+10+10=30, Buy Item C (30), Exact ---
-[PASS] Test 3:          Buy Item C exact change
---- Test 4: Cancel with Zero Balance ---
-[PASS] Test 4:         Cancel with zero balance
---- Test 5: Insert 5+10=15, Cancel, Get Refund ---
-[PASS] Test 5:            Cancel and get refund
---- Test 6: Rapid Coin Insertion (Overflow Protection) ---
-[PASS] Test 6: Overflow protection (bal=80 <= 99)
---- Test 7: Select Item Without Inserting Coin ---
-[PASS] Test 7: t item B -> Ignore (remain IDLE)
---- Test 8: Reset Mid-Transaction ---
-[PASS] Test 8:             Reset clears balance
-
---- Summary ---
-Total: 8
-Pass: 8
-Fail: 0
----------------
-
---- ALL TESTS PASSED! ---
-```
-
----
-
-## State Diagram
-
-![Vending Machine State Diagram](../docs/fsm_diagram.svg)
-
-
-**State Encoding:**
-| State | Binary | Description |
-|-------|--------|-------------|
-| IDLE | `3'b000` | Waiting for coin |
-| ACCUMULATE | `3'b001` | Accumulating balance |
-| SELECT | `3'b010` | Checking price |
-| DISPENSE | `3'b011` | Dispensing item |
-| CHANGE | `3'b100` | Returning change |
-| ERROR | `3'b101` | Insufficient funds |
-
----
-
-## Files
-
-| File | Description |
-|------|-------------|
-| `vending_machine.v` | Main FSM controller module |
-| `tb_vending_machine.v` | Self-checking testbench |
-| `constraints_vending_machine.xdc` | PYNQ-Z2 pin mapping |
-| `docs/waveform_vending_fixed.png` | Simulation evidence |
-
----
-
-## Running Simulation
-
-With Icarus Verilog on `PATH`, from the repository root:
-
-```powershell
-scripts\run_sim.ps1 -Lab vending
-python scripts/run_portable.py --output out
-```
-
-Output of the directed testbench (Icarus Verilog 13.0, 2026-12-12) is shown above.
+| Control | Use |
+|---|---|
+| SW1, SW0 | Code `01`, `10` or `11`: coin 5, 10, 20 or item A, B, C |
+| BTN1 | Insert the coin with that code |
+| BTN2 | Buy the item with that code |
+| BTN3 | Cancel |
+| BTN0 | Reset |
+| Display | Left two digits: change. Right two digits: balance |
+| LD1, LD0 | Last item sold |
+| LD2 / LD3 | Has credit / balance too low |
