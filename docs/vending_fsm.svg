@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-label="Vending machine state diagram with transition conditions">
+<title>Vending machine state diagram with transition conditions</title>
+<rect width="1200" height="500" rx="10" fill="#ffffff"/>
+<defs><marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker><marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="a-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker><marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker><marker id="a-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<path d="M236,97.0 L372,97.0" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#a-blue)"/>
+<rect x="282.7" y="70.8" width="42.6" height="21.1" fill="#ffffff"/><text x="304" y="86" font-size="16" font-weight="400" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">coin</text>
+<path d="M568,97.0 L704,97.0" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#a-blue)"/>
+<rect x="586.1" y="70.8" width="99.8" height="21.1" fill="#ffffff"/><text x="636" y="86" font-size="16" font-weight="400" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">item chosen</text>
+<path d="M434,60 C422,12 518,12 506,60" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#a-blue)"/>
+<rect x="517.0" y="26.8" width="173.2" height="21.1" fill="#ffffff"/><text x="522" y="42" font-size="16" font-weight="400" fill="#1f2937" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">more coins, up to 99</text>
+<path d="M900,97.0 L1048.0,97.0 Q1062.0,97.0 1062.0,111.0 L1062.0,220" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#a-green)"/>
+<rect x="995.8" y="70.8" width="132.4" height="21.1" fill="#ffffff"/><text x="1062.0" y="86" font-size="16" font-weight="400" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">balance ≥ price</text>
+<path d="M802.0,134 L802.0,220" fill="none" stroke="#c2410c" stroke-width="2.2" marker-end="url(#a-red)"/>
+<rect x="735.8" y="167.8" width="132.4" height="21.1" fill="#ffffff"/><text x="802.0" y="183" font-size="16" font-weight="400" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">balance &lt; price</text>
+<path d="M704,257.0 L540.0,257.0 Q526.0,257.0 526.0,243.0 L526.0,134" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#a-blue)"/>
+<rect x="566.2" y="231.8" width="91.6" height="21.1" fill="#ffffff"/><text x="612" y="247.0" font-size="16" font-weight="400" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">money kept</text>
+<path d="M1062.0,294 L1062.0,403.0 Q1062.0,417.0 1048.0,417.0 L568,417.0" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#a-green)"/>
+<path d="M436.0,134 L436.0,380" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#a-amber)"/>
+<rect x="406.5" y="284.8" width="59.0" height="21.1" fill="#ffffff"/><text x="436.0" y="300" font-size="16" font-weight="600" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">cancel</text>
+<path d="M182.0,134 L182.0,390.0 Q182.0,404 196.0,404.0 L372,404" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#a-amber)"/>
+<rect x="152.5" y="284.8" width="59.0" height="21.1" fill="#ffffff"/><text x="182.0" y="300" font-size="16" font-weight="600" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">cancel</text>
+<path d="M372,434 L108.0,434.0 Q94.0,434 94.0,420.0 L94.0,134" fill="none" stroke="#374151" stroke-width="2.2" marker-end="url(#a-ink)"/>
+<rect x="40" y="60" width="196" height="74" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+<text x="138.0" y="92.8" font-size="19" font-weight="650" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">IDLE</text>
+<text x="138.0" y="114.8" font-size="16" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">no credit</text>
+<rect x="372" y="60" width="196" height="74" rx="10" fill="#eaf1fe" stroke="#2563eb" stroke-width="2"/>
+<text x="470.0" y="92.8" font-size="19" font-weight="650" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">ACCUMULATE</text>
+<text x="470.0" y="114.8" font-size="16" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">takes coins</text>
+<rect x="704" y="60" width="196" height="74" rx="10" fill="#eaf1fe" stroke="#2563eb" stroke-width="2"/>
+<text x="802.0" y="92.8" font-size="19" font-weight="650" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">SELECT</text>
+<text x="802.0" y="114.8" font-size="16" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">compares with the price</text>
+<rect x="964" y="220" width="196" height="74" rx="10" fill="#e9f7ee" stroke="#15803d" stroke-width="2"/>
+<text x="1062.0" y="252.8" font-size="19" font-weight="650" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">DISPENSE</text>
+<text x="1062.0" y="274.8" font-size="16" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">item out, price deducted</text>
+<rect x="372" y="380" width="196" height="74" rx="10" fill="#e9f7ee" stroke="#15803d" stroke-width="2"/>
+<text x="470.0" y="412.8" font-size="19" font-weight="650" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">CHANGE</text>
+<text x="470.0" y="434.8" font-size="16" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">returns what is left</text>
+<rect x="704" y="220" width="196" height="74" rx="10" fill="#fdeeea" stroke="#c2410c" stroke-width="2"/>
+<text x="802.0" y="252.8" font-size="19" font-weight="650" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">ERROR</text>
+<text x="802.0" y="274.8" font-size="16" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">one-clock error flag</text>
+<text x="704" y="438" font-size="16" font-weight="400" fill="#5b6472" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">Coins 5, 10, 20.  Items A 15, B 25, C 30.</text>
+<text x="704" y="462" font-size="16" font-weight="400" fill="#5b6472" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">Cancel wins over a coin or a selection in the same clock.</text>
+</svg>

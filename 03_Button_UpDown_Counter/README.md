@@ -1,25 +1,14 @@
-# Button Up/Down Counter
+# 03 Button up/down counter
 
-PYNQ-Z2 button-controlled counter lab with debouncing and 7-segment display output.
+BTN1 counts up, BTN2 counts down, the display shows 0 to F. One press is one count, however long the button is held.
 
-## Files
-
-| Item | Link |
+| File | |
 |---|---|
-| Top RTL | [`top.v`](./top.v) |
-| Counter | [`counter_4bit.v`](./counter_4bit.v) |
-| Debounce options | [`btn_debounce.v`](./btn_debounce.v), [`debounce.v`](./debounce.v) |
-| Display driver | [`seg7_led.v`](./seg7_led.v) |
-| Testbenches | [`tb_way1.v`](./tb_way1.v), [`tb_way2.v`](./tb_way2.v) |
+| [`updown_top.v`](updown_top.v) | Design |
+| [`../common/debounce.v`](../common/debounce.v) | Two-flop synchronizer, 20 ms filter, one pulse per press |
+| [`tb_updown_top.sv`](tb_updown_top.sv) | Presses bouncing buttons and reads the display: wrap in both directions, a long hold, a short glitch, 23 checks |
+| [`constraints.xdc`](constraints.xdc) | Pins, 8 ns clock, timing exceptions |
 
-## What it covers
+The bounces in the testbench last a few nanoseconds and are not aligned to the clock, like a real contact.
 
-- Button synchronization/debounce design.
-- Counter control logic.
-- Alternative implementation comparison through two testbenches.
-
-## Run
-
-```powershell
-scripts\run_sim.ps1 -Lab button
-```
+BTN0 is reset.

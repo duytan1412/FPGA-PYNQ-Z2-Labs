@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 652" width="1200" height="652" role="img" aria-label="Setup slack of every endpoint after routing, for the four labs">
+<title>Setup slack of every endpoint after routing, for the four labs</title>
+<rect width="1200" height="652" rx="10" fill="#ffffff"/>
+<defs><marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker><marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="a-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker><marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker><marker id="a-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<text x="40" y="42" font-size="22" font-weight="700" fill="#1f2937" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">Setup slack after routing, 8 ns clock</text>
+<text x="40" y="70" font-size="16.5" font-weight="400" fill="#5b6472" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">Bar height is the number of register inputs, 51 in the tallest bar. All slack is positive.</text>
+<rect x="820" y="30" width="14" height="14" rx="3" fill="#2563eb"/>
+<text x="842" y="43" font-size="16" font-weight="400" fill="#1f2937" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">data and enable</text>
+<rect x="985" y="30" width="14" height="14" rx="3" fill="#b45309"/>
+<text x="1007" y="43" font-size="16" font-weight="400" fill="#1f2937" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">reset release</text>
+<line x1="250.0" y1="100" x2="250.0" y2="196" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="362.5" y1="100" x2="362.5" y2="196" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="475.0" y1="100" x2="475.0" y2="196" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="587.5" y1="100" x2="587.5" y2="196" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="700.0" y1="100" x2="700.0" y2="196" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="812.5" y1="100" x2="812.5" y2="196" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="925.0" y1="100" x2="925.0" y2="196" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="1037.5" y1="100" x2="1037.5" y2="196" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="1150.0" y1="100" x2="1150.0" y2="196" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="701.0" y="183.1" width="26.1" height="11.4" rx="2" fill="#2563eb"/>
+<rect x="701.0" y="176.7" width="26.1" height="4.9" rx="2" fill="#b45309"/>
+<rect x="729.1" y="183.1" width="26.1" height="11.4" rx="2" fill="#2563eb"/>
+<rect x="729.1" y="152.6" width="26.1" height="29.0" rx="2" fill="#b45309"/>
+<rect x="757.2" y="178.3" width="26.1" height="16.2" rx="2" fill="#2563eb"/>
+<rect x="757.2" y="163.8" width="26.1" height="13.0" rx="2" fill="#b45309"/>
+<rect x="897.9" y="194.4" width="26.1" height="1.5" rx="2" fill="#2563eb"/>
+<rect x="982.2" y="194.4" width="26.1" height="1.5" rx="2" fill="#2563eb"/>
+<rect x="1010.4" y="186.4" width="26.1" height="8.1" rx="2" fill="#2563eb"/>
+<rect x="1038.5" y="192.8" width="26.1" height="1.7" rx="2" fill="#2563eb"/>
+<line x1="250" y1="196" x2="1150" y2="196" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="40" y="140" font-size="18" font-weight="650" fill="#1f2937" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">01 LED blink</text>
+<text x="40" y="164" font-size="15.5" font-weight="400" fill="#5b6472" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">69 endpoints</text>
+<line x1="701.3" y1="122" x2="701.3" y2="196" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="693.3" y="134" font-size="16" font-weight="600" fill="#1f2937" text-anchor="end" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">worst 4.012 ns</text>
+<line x1="250.0" y1="230" x2="250.0" y2="326" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="362.5" y1="230" x2="362.5" y2="326" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="475.0" y1="230" x2="475.0" y2="326" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="587.5" y1="230" x2="587.5" y2="326" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="700.0" y1="230" x2="700.0" y2="326" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="812.5" y1="230" x2="812.5" y2="326" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="925.0" y1="230" x2="925.0" y2="326" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="1037.5" y1="230" x2="1037.5" y2="326" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="1150.0" y1="230" x2="1150.0" y2="326" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="616.6" y="303.5" width="26.1" height="21.0" rx="2" fill="#b45309"/>
+<rect x="644.8" y="306.7" width="26.1" height="17.8" rx="2" fill="#b45309"/>
+<rect x="672.9" y="301.9" width="26.1" height="22.6" rx="2" fill="#b45309"/>
+<rect x="701.0" y="313.1" width="26.1" height="11.4" rx="2" fill="#2563eb"/>
+<rect x="701.0" y="277.8" width="26.1" height="33.9" rx="2" fill="#b45309"/>
+<rect x="729.1" y="308.3" width="26.1" height="16.2" rx="2" fill="#2563eb"/>
+<rect x="729.1" y="293.8" width="26.1" height="13.0" rx="2" fill="#b45309"/>
+<rect x="757.2" y="301.9" width="26.1" height="22.6" rx="2" fill="#2563eb"/>
+<rect x="785.4" y="308.3" width="26.1" height="16.2" rx="2" fill="#2563eb"/>
+<rect x="813.5" y="308.3" width="26.1" height="16.2" rx="2" fill="#2563eb"/>
+<rect x="897.9" y="324.4" width="26.1" height="1.5" rx="2" fill="#2563eb"/>
+<rect x="926.0" y="308.3" width="26.1" height="16.2" rx="2" fill="#2563eb"/>
+<rect x="954.1" y="318.0" width="26.1" height="6.5" rx="2" fill="#2563eb"/>
+<rect x="982.2" y="309.9" width="26.1" height="14.6" rx="2" fill="#2563eb"/>
+<rect x="1010.4" y="318.0" width="26.1" height="6.5" rx="2" fill="#2563eb"/>
+<rect x="1066.6" y="324.4" width="26.1" height="1.5" rx="2" fill="#2563eb"/>
+<line x1="250" y1="326" x2="1150" y2="326" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="40" y="270" font-size="18" font-weight="650" fill="#1f2937" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">02 7-segment counter</text>
+<text x="40" y="294" font-size="15.5" font-weight="400" fill="#5b6472" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">161 endpoints</text>
+<line x1="625.6" y1="252" x2="625.6" y2="326" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="617.6" y="264" font-size="16" font-weight="600" fill="#1f2937" text-anchor="end" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">worst 3.339 ns</text>
+<line x1="250.0" y1="360" x2="250.0" y2="456" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="362.5" y1="360" x2="362.5" y2="456" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="475.0" y1="360" x2="475.0" y2="456" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="587.5" y1="360" x2="587.5" y2="456" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="700.0" y1="360" x2="700.0" y2="456" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="812.5" y1="360" x2="812.5" y2="456" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="925.0" y1="360" x2="925.0" y2="456" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="1037.5" y1="360" x2="1037.5" y2="456" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="1150.0" y1="360" x2="1150.0" y2="456" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="729.1" y="438.3" width="26.1" height="16.2" rx="2" fill="#2563eb"/>
+<rect x="757.2" y="398.1" width="26.1" height="56.4" rx="2" fill="#2563eb"/>
+<rect x="785.4" y="436.7" width="26.1" height="17.8" rx="2" fill="#2563eb"/>
+<rect x="813.5" y="451.2" width="26.1" height="3.3" rx="2" fill="#2563eb"/>
+<rect x="813.5" y="444.7" width="26.1" height="4.9" rx="2" fill="#b45309"/>
+<rect x="841.6" y="454.4" width="26.1" height="1.5" rx="2" fill="#2563eb"/>
+<rect x="841.6" y="441.5" width="26.1" height="11.4" rx="2" fill="#b45309"/>
+<rect x="869.8" y="430.3" width="26.1" height="24.2" rx="2" fill="#b45309"/>
+<rect x="897.9" y="444.7" width="26.1" height="9.8" rx="2" fill="#2563eb"/>
+<rect x="897.9" y="406.2" width="26.1" height="37.1" rx="2" fill="#b45309"/>
+<rect x="926.0" y="449.6" width="26.1" height="4.9" rx="2" fill="#2563eb"/>
+<rect x="926.0" y="436.7" width="26.1" height="11.4" rx="2" fill="#b45309"/>
+<rect x="954.1" y="448.0" width="26.1" height="6.5" rx="2" fill="#2563eb"/>
+<rect x="954.1" y="415.8" width="26.1" height="30.7" rx="2" fill="#b45309"/>
+<rect x="982.2" y="444.7" width="26.1" height="9.8" rx="2" fill="#2563eb"/>
+<rect x="982.2" y="439.9" width="26.1" height="3.3" rx="2" fill="#b45309"/>
+<rect x="1010.4" y="454.4" width="26.1" height="1.5" rx="2" fill="#2563eb"/>
+<rect x="1038.5" y="452.8" width="26.1" height="1.7" rx="2" fill="#2563eb"/>
+<rect x="1066.6" y="454.4" width="26.1" height="1.5" rx="2" fill="#2563eb"/>
+<line x1="250" y1="456" x2="1150" y2="456" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="40" y="400" font-size="18" font-weight="650" fill="#1f2937" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">03 Up/down counter</text>
+<text x="40" y="424" font-size="15.5" font-weight="400" fill="#5b6472" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">173 endpoints</text>
+<line x1="729.7" y1="382" x2="729.7" y2="456" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="721.7" y="394" font-size="16" font-weight="600" fill="#1f2937" text-anchor="end" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">worst 4.264 ns</text>
+<line x1="250.0" y1="490" x2="250.0" y2="586" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="362.5" y1="490" x2="362.5" y2="586" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="475.0" y1="490" x2="475.0" y2="586" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="587.5" y1="490" x2="587.5" y2="586" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="700.0" y1="490" x2="700.0" y2="586" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="812.5" y1="490" x2="812.5" y2="586" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="925.0" y1="490" x2="925.0" y2="586" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="1037.5" y1="490" x2="1037.5" y2="586" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="1150.0" y1="490" x2="1150.0" y2="586" stroke="#e5e7eb" stroke-width="1"/>
+<rect x="560.4" y="581.2" width="26.1" height="3.3" rx="2" fill="#b45309"/>
+<rect x="588.5" y="569.9" width="26.1" height="14.6" rx="2" fill="#b45309"/>
+<rect x="616.6" y="573.1" width="26.1" height="11.4" rx="2" fill="#2563eb"/>
+<rect x="616.6" y="545.8" width="26.1" height="25.8" rx="2" fill="#b45309"/>
+<rect x="644.8" y="504.0" width="26.1" height="80.5" rx="2" fill="#b45309"/>
+<rect x="672.9" y="584.4" width="26.1" height="1.5" rx="2" fill="#2563eb"/>
+<rect x="672.9" y="557.1" width="26.1" height="25.8" rx="2" fill="#b45309"/>
+<rect x="701.0" y="581.2" width="26.1" height="3.3" rx="2" fill="#2563eb"/>
+<rect x="701.0" y="529.7" width="26.1" height="50.0" rx="2" fill="#b45309"/>
+<rect x="729.1" y="550.6" width="26.1" height="33.9" rx="2" fill="#2563eb"/>
+<rect x="729.1" y="531.3" width="26.1" height="17.8" rx="2" fill="#b45309"/>
+<rect x="757.2" y="518.5" width="26.1" height="66.0" rx="2" fill="#2563eb"/>
+<rect x="757.2" y="505.6" width="26.1" height="11.4" rx="2" fill="#b45309"/>
+<rect x="785.4" y="529.7" width="26.1" height="54.8" rx="2" fill="#2563eb"/>
+<rect x="785.4" y="520.1" width="26.1" height="8.1" rx="2" fill="#b45309"/>
+<rect x="813.5" y="560.3" width="26.1" height="24.2" rx="2" fill="#2563eb"/>
+<rect x="841.6" y="568.3" width="26.1" height="16.2" rx="2" fill="#2563eb"/>
+<rect x="869.8" y="576.4" width="26.1" height="8.1" rx="2" fill="#2563eb"/>
+<rect x="897.9" y="582.8" width="26.1" height="1.7" rx="2" fill="#2563eb"/>
+<rect x="926.0" y="547.4" width="26.1" height="37.1" rx="2" fill="#2563eb"/>
+<rect x="954.1" y="578.0" width="26.1" height="6.5" rx="2" fill="#2563eb"/>
+<rect x="982.2" y="582.8" width="26.1" height="1.7" rx="2" fill="#2563eb"/>
+<rect x="1010.4" y="582.8" width="26.1" height="1.7" rx="2" fill="#2563eb"/>
+<rect x="1038.5" y="584.4" width="26.1" height="1.5" rx="2" fill="#2563eb"/>
+<rect x="1066.6" y="578.0" width="26.1" height="6.5" rx="2" fill="#2563eb"/>
+<line x1="250" y1="586" x2="1150" y2="586" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="40" y="530" font-size="18" font-weight="650" fill="#1f2937" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">04 Vending machine</text>
+<text x="40" y="554" font-size="15.5" font-weight="400" fill="#5b6472" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">341 endpoints</text>
+<line x1="576.4" y1="512" x2="576.4" y2="586" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="568.4" y="524" font-size="16" font-weight="600" fill="#1f2937" text-anchor="end" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">worst 2.901 ns</text>
+<text x="250.0" y="610" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">0</text>
+<text x="362.5" y="610" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">1</text>
+<text x="475.0" y="610" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">2</text>
+<text x="587.5" y="610" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">3</text>
+<text x="700.0" y="610" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">4</text>
+<text x="812.5" y="610" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">5</text>
+<text x="925.0" y="610" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">6</text>
+<text x="1037.5" y="610" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">7</text>
+<text x="1150.0" y="610" font-size="15" font-weight="400" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">8</text>
+<text x="700.0" y="634" font-size="16" font-weight="400" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">slack (ns)</text>
+</svg>

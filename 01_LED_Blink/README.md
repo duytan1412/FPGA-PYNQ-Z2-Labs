@@ -1,26 +1,13 @@
-# LED Blink
+# 01 LED blink
 
-Minimal PYNQ-Z2 RTL lab for clock division and LED output control.
+One of four LEDs is on and moves one place every second.
 
-## Files
+The one-second step comes from [`tick_gen`](../common/tick_gen.v): a counter that raises an enable for one clock. No divided clock is made, so every flop runs on the 125 MHz board clock and Vivado can time all of it.
 
-| Item | Link |
+| File | |
 |---|---|
-| Top RTL | [`led_blink.v`](./led_blink.v) |
-| Clock divider | [`clk_divider.v`](./clk_divider.v) |
-| Testbench | [`tb_led_blink.v`](./tb_led_blink.v) |
-| Constraints | [`constraints.xdc`](./constraints.xdc) |
+| [`led_blink.v`](led_blink.v) | Design |
+| [`tb_led_blink.sv`](tb_led_blink.sv) | Three full turns, each LED on for exactly the right number of clocks, reset between clock edges: 62 checks |
+| [`constraints.xdc`](constraints.xdc) | Pins, 8 ns clock, timing exceptions |
 
-## What it covers
-
-- Verilog module decomposition.
-- Counter-based clock division.
-- Testbench that prints the LED pattern with a shortened clock divider.
-- PYNQ-Z2 pin constraint usage.
-- 125 MHz board clock constraint (create_clock -period 8.00) on pin H16.
-
-## Run
-
-```powershell
-scripts\run_sim.ps1 -Lab led
-```
+BTN0 is reset. LD0 to LD3 show the pattern.
